@@ -75,13 +75,13 @@ let
     ${ensure-commands}
 
     ${lib.optionalString (signing-identity != null) ''
-      ${run-as-primary-user "/usr/bin/git"} config --global gpg.format ssh
-      ${run-as-primary-user "/usr/bin/git"} config --global user.signingkey ${lib.escapeShellArg signing-key-file}
-      ${run-as-primary-user "/usr/bin/git"} config --global gpg.ssh.program ${lib.escapeShellArg "${package}/bin/nix-secure-enclave-key-git-sign"}
-      ${run-as-primary-user "/usr/bin/git"} config --global commit.gpgsign ${
+      ${run-as-primary-user "${pkgs.git}/bin/git"} config --global gpg.format ssh
+      ${run-as-primary-user "${pkgs.git}/bin/git"} config --global user.signingkey ${lib.escapeShellArg signing-key-file}
+      ${run-as-primary-user "${pkgs.git}/bin/git"} config --global gpg.ssh.program ${lib.escapeShellArg "${package}/bin/nix-secure-enclave-key-git-sign"}
+      ${run-as-primary-user "${pkgs.git}/bin/git"} config --global commit.gpgsign ${
         if cfg.signByDefault then "true" else "false"
       }
-      ${run-as-primary-user "/usr/bin/git"} config --global tag.gpgsign ${
+      ${run-as-primary-user "${pkgs.git}/bin/git"} config --global tag.gpgsign ${
         if cfg.signByDefault then "true" else "false"
       }
     ''}
